@@ -5,38 +5,48 @@ import { Brain, Palette, MonitorPlay, Trophy } from "lucide-react";
 export function BenefitsSection() {
   const benefits = [
     {
-      icon: <Brain className="w-8 h-8 text-cyan-400" />,
+      icon: <Brain className="w-8 h-8 text-cyan-600" />,
       title: "Cognitive Development",
       description: "Enhance memory, concentration, and logical thinking through structured chess strategies.",
+      bgAccent: "group-hover:bg-cyan-50",
+      borderAccent: "group-hover:border-cyan-200"
     },
     {
-      icon: <Palette className="w-8 h-8 text-fuchsia-400" />,
+      icon: <Palette className="w-8 h-8 text-fuchsia-600" />,
       title: "Creative Expression",
       description: "Unlock the inner artist. Our workshops encourage out-of-the-box thinking and creativity.",
+      bgAccent: "group-hover:bg-fuchsia-50",
+      borderAccent: "group-hover:border-fuchsia-200"
     },
     {
-      icon: <MonitorPlay className="w-8 h-8 text-violet-400" />,
+      icon: <MonitorPlay className="w-8 h-8 text-violet-600" />,
       title: "Interactive Learning",
       description: "Learn from home with our immersive digital platform, live mentorship, and replayable lessons.",
+      bgAccent: "group-hover:bg-violet-50",
+      borderAccent: "group-hover:border-violet-200"
     },
     {
-      icon: <Trophy className="w-8 h-8 text-yellow-400" />,
+      icon: <Trophy className="w-8 h-8 text-amber-500" />, // Changed to Amber for visibility on white
       title: "Competitive Edge",
       description: "Regular internal tournaments and preparation for state and national level championships.",
+      bgAccent: "group-hover:bg-amber-50",
+      borderAccent: "group-hover:border-amber-200"
     },
   ];
 
   return (
-    <section className="py-24 bg-slate-950 relative overflow-hidden">
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-3xl h-full bg-violet-900/5 blur-[120px] pointer-events-none" />
+    <section className="py-24 bg-slate-50 relative overflow-hidden">
+      
+      {/* Background Decor - Light Mode */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-3xl h-full bg-violet-200/30 blur-[120px] pointer-events-none mix-blend-multiply" />
 
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold text-white mb-4">
-            Why Choose <span className="text-violet-400">Aditya Chess Academy?</span>
+          <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 mb-4 tracking-tight">
+            Why Choose <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 to-indigo-600">Aditya Chess Academy?</span>
           </h2>
-          <p className="text-slate-400 max-w-2xl mx-auto text-lg">
-            We don't just teach hobbies; we cultivate life skills.
+          <p className="text-slate-600 max-w-2xl mx-auto text-lg font-medium">
+            We don't just teach hobbies; we cultivate life skills that shape the future.
           </p>
         </div>
 
@@ -44,16 +54,20 @@ export function BenefitsSection() {
           {benefits.map((item, index) => (
             <div
               key={index}
-              className="group p-8 rounded-2xl bg-slate-900/50 border border-slate-800 hover:border-violet-500/50 hover:bg-slate-900 transition-all duration-300 hover:-translate-y-2 relative overflow-hidden"
+              className={`group p-8 rounded-3xl bg-white border border-slate-200 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl hover:shadow-slate-200/50 relative overflow-hidden ${item.borderAccent}`}
             >
-              <div className="absolute inset-0 bg-gradient-to-br from-violet-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-              <div className="mb-6 p-4 rounded-xl bg-slate-950 w-fit border border-slate-800 group-hover:border-violet-500/30 transition-colors">
-                {item.icon}
+              {/* Hover Gradient Overlay */}
+              <div className={`absolute inset-0 opacity-0 transition-opacity duration-300 ${item.bgAccent} opacity-30`} />
+              
+              <div className="relative z-10">
+                <div className="mb-6 p-4 rounded-2xl bg-slate-50 w-fit border border-slate-100 group-hover:bg-white group-hover:scale-110 transition-all duration-300 shadow-sm">
+                  {item.icon}
+                </div>
+                <h3 className="text-xl font-bold text-slate-900 mb-3">{item.title}</h3>
+                <p className="text-slate-600 leading-relaxed text-sm font-medium">
+                  {item.description}
+                </p>
               </div>
-              <h3 className="text-xl font-bold text-white mb-3">{item.title}</h3>
-              <p className="text-slate-400 leading-relaxed text-sm">
-                {item.description}
-              </p>
             </div>
           ))}
         </div>

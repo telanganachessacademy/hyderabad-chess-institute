@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ChevronDown, ChevronUp } from "lucide-react";
+import { ChevronDown, ChevronUp, HelpCircle } from "lucide-react";
 
 export function FAQSection() {
   const faqs = [
@@ -26,44 +26,66 @@ export function FAQSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section className="py-24 bg-slate-950">
+    <section className="py-24 bg-white border-t border-slate-100">
       <div className="max-w-3xl mx-auto px-6 lg:px-8">
-        <h2 className="text-3xl md:text-4xl font-bold text-white mb-8 text-center">
-          Frequently Asked Questions
-        </h2>
+        
+        {/* Section Header */}
+        <div className="text-center mb-12">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-50 text-violet-700 text-xs font-bold uppercase tracking-wider mb-4 border border-violet-100">
+            <HelpCircle className="w-3 h-3" />
+            Common Queries
+          </div>
+          <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 tracking-tight">
+            Frequently Asked Questions
+          </h2>
+        </div>
+
+        {/* Accordion List */}
         <div className="space-y-4">
           {faqs.map((faq, index) => (
             <div 
               key={index} 
-              className={`rounded-xl border transition-all duration-300 ${
+              className={`rounded-2xl border transition-all duration-300 overflow-hidden ${
                 openIndex === index 
-                  ? "bg-slate-900 border-violet-500/50 shadow-[0_0_15px_rgba(139,92,246,0.1)]" 
-                  : "bg-transparent border-slate-800 hover:border-slate-700"
+                  ? "bg-white border-violet-200 shadow-lg shadow-violet-100" 
+                  : "bg-slate-50 border-transparent hover:bg-slate-100 hover:border-slate-200"
               }`}
             >
               <button
-                className="w-full px-6 py-5 text-left flex items-center justify-between"
+                className="w-full px-6 py-5 text-left flex items-center justify-between group"
                 onClick={() => setOpenIndex(openIndex === index ? null : index)}
               >
-                <span className={`font-medium text-lg ${openIndex === index ? "text-violet-300" : "text-white"}`}>
+                <span 
+                  className={`font-semibold text-lg transition-colors ${
+                    openIndex === index ? "text-violet-700" : "text-slate-700 group-hover:text-slate-900"
+                  }`}
+                >
                   {faq.question}
                 </span>
-                {openIndex === index ? (
-                  <ChevronUp className="w-5 h-5 text-violet-400" />
-                ) : (
-                  <ChevronDown className="w-5 h-5 text-slate-500" />
-                )}
+                <span className={`p-1 rounded-full transition-all duration-300 ${openIndex === index ? "bg-violet-100 text-violet-600" : "bg-white text-slate-400 group-hover:text-slate-600 shadow-sm"}`}>
+                  {openIndex === index ? (
+                    <ChevronUp className="w-5 h-5" />
+                  ) : (
+                    <ChevronDown className="w-5 h-5" />
+                  )}
+                </span>
               </button>
+              
               <div 
-                className={`px-6 text-slate-400 overflow-hidden transition-all duration-300 ease-in-out ${
-                  openIndex === index ? "max-h-40 pb-5 opacity-100" : "max-h-0 opacity-0"
+                className={`grid transition-[grid-template-rows] duration-300 ease-in-out ${
+                  openIndex === index ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
                 }`}
               >
-                {faq.answer}
+                <div className="overflow-hidden">
+                  <div className="px-6 pb-6 text-slate-600 leading-relaxed border-t border-slate-100/50 pt-2">
+                    {faq.answer}
+                  </div>
+                </div>
               </div>
             </div>
           ))}
         </div>
+
       </div>
     </section>
   );

@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { ChevronDown, Menu, X, Sparkles } from "lucide-react";
 import Link from "next/link";
-import Image from "next/image";
+// import Image from "next/image"; // Uncomment if you have the logo image
 
 interface NavItem {
   name: string;
@@ -18,7 +18,7 @@ export function Navigation() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
 
-  // Handle scroll effect for glassmorphism
+  // Handle scroll effect for light mode glassmorphism
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
@@ -29,10 +29,7 @@ export function Navigation() {
 
   const navItems: NavItem[] = [
     { name: "Home", href: "/" },
-    {
-      name: "About",
-      href: "/about",
-    },
+    { name: "About", href: "/about" },
     { name: "Courses", href: "/courses" },
     // { name: "Events", href: "/events" },
     { name: "Gallery", href: "/gallery" },
@@ -43,8 +40,8 @@ export function Navigation() {
     <header
       className={`fixed top-0 w-full z-50 transition-all duration-300 border-b ${
         isScrolled
-          ? "bg-slate-950/90 backdrop-blur-md border-slate-800 py-3"
-          : "bg-transparent border-transparent py-5"
+          ? "bg-white/80 backdrop-blur-md border-slate-200/60 shadow-sm py-3" // Light mode scroll state
+          : "bg-transparent border-transparent py-5" // Transparent top state
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -52,15 +49,12 @@ export function Navigation() {
           
           {/* 1. Logo Section */}
           <Link href="/" className="flex items-center gap-2 group">
-            {/* You can uncomment Image if you have the file, otherwise using Icon for Universe theme */}
-            {/* <div className="w-10 h-10 relative">
-               <Image src="/logo.webp" alt="Logo" fill className="object-contain" />
-            </div> */}
-            <div className="bg-gradient-to-br from-violet-600 to-cyan-600 p-2 rounded-lg">
+             {/* Gradient Icon Container */}
+            <div className="bg-gradient-to-br from-violet-600 to-indigo-600 p-2 rounded-lg shadow-md shadow-violet-200">
                 <Sparkles className="w-5 h-5 text-white" />
             </div>
-            <span className="text-xl font-bold text-white tracking-tight group-hover:text-violet-200 transition-colors">
-              Pravin Universe
+            <span className="text-lg md:text-xl font-bold text-slate-900 tracking-tight group-hover:text-violet-700 transition-colors">
+              Aditya Chess Academy
             </span>
           </Link>
 
@@ -75,36 +69,36 @@ export function Navigation() {
               >
                 {item.hasDropdown ? (
                   <button
-                    className="flex items-center gap-1 px-4 py-2 text-sm font-medium text-slate-300 hover:text-white transition-colors rounded-full hover:bg-white/5"
+                    className="flex items-center gap-1 px-4 py-2 text-sm font-semibold text-slate-600 hover:text-violet-700 transition-colors rounded-full hover:bg-slate-100"
                   >
                     {item.name}
-                    <ChevronDown className="w-4 h-4 text-slate-500 group-hover:text-violet-400 transition-transform duration-200 group-hover:rotate-180" />
+                    <ChevronDown className="w-4 h-4 text-slate-400 group-hover:text-violet-600 transition-transform duration-200 group-hover:rotate-180" />
                   </button>
                 ) : (
                   <Link
                     href={item.href}
                     target={item.isExternal ? "_blank" : undefined}
-                    className="block px-4 py-2 text-sm font-medium text-slate-300 hover:text-white transition-colors rounded-full hover:bg-white/5"
+                    className="block px-4 py-2 text-sm font-semibold text-slate-600 hover:text-violet-700 transition-colors rounded-full hover:bg-slate-100"
                   >
                     {item.name}
                   </Link>
                 )}
 
-                {/* Dropdown Menu */}
+                {/* Dropdown Menu - Light Theme */}
                 {item.hasDropdown && (
                   <div
-                    className={`absolute top-full left-0 pt-2 w-48 transition-all duration-200 transform origin-top-left ${
+                    className={`absolute top-full left-0 pt-2 w-56 transition-all duration-200 transform origin-top-left ${
                       activeDropdown === item.name
                         ? "opacity-100 scale-100 translate-y-0 visible"
                         : "opacity-0 scale-95 -translate-y-2 invisible"
                     }`}
                   >
-                    <div className="bg-slate-900 border border-slate-700 rounded-xl shadow-xl overflow-hidden p-1">
+                    <div className="bg-white border border-slate-100 rounded-2xl shadow-xl shadow-slate-200/50 overflow-hidden p-1.5">
                       {item.dropdownItems?.map((subItem) => (
                         <Link
                           key={subItem.name}
                           href={subItem.href}
-                          className="block px-4 py-2.5 text-sm text-slate-300 hover:bg-violet-600 hover:text-white rounded-lg transition-colors"
+                          className="block px-4 py-2.5 text-sm font-medium text-slate-600 hover:bg-violet-50 hover:text-violet-700 rounded-xl transition-colors"
                         >
                           {subItem.name}
                         </Link>
@@ -118,7 +112,7 @@ export function Navigation() {
             {/* CTA Button */}
             <Link
               href="/book-demo"
-              className="ml-4 bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white text-sm font-semibold px-6 py-2.5 rounded-full shadow-lg shadow-violet-900/20 transition-all hover:scale-105 border border-white/10"
+              className="ml-4 bg-slate-900 hover:bg-violet-700 text-white text-sm font-semibold px-6 py-2.5 rounded-full shadow-lg shadow-slate-900/10 transition-all hover:scale-105"
             >
               Book a Demo
             </Link>
@@ -126,7 +120,7 @@ export function Navigation() {
 
           {/* 3. Mobile Menu Toggle */}
           <button
-            className="lg:hidden p-2 text-slate-300 hover:text-white hover:bg-white/10 rounded-full transition-colors"
+            className="lg:hidden p-2 text-slate-700 hover:text-violet-700 hover:bg-slate-100 rounded-full transition-colors"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
             aria-label="Toggle menu"
           >
@@ -135,9 +129,9 @@ export function Navigation() {
         </div>
       </div>
 
-      {/* 4. Mobile Menu Overlay */}
+      {/* 4. Mobile Menu Overlay - Light Theme */}
       <div
-        className={`lg:hidden absolute top-full left-0 w-full bg-slate-950/95 backdrop-blur-xl border-b border-slate-800 transition-all duration-300 overflow-hidden ${
+        className={`lg:hidden absolute top-full left-0 w-full bg-white/95 backdrop-blur-xl border-b border-slate-200 transition-all duration-300 overflow-hidden shadow-xl ${
           isMobileMenuOpen ? "max-h-[500px] opacity-100" : "max-h-0 opacity-0"
         }`}
       >
@@ -146,15 +140,15 @@ export function Navigation() {
             <div key={item.name}>
               {item.hasDropdown ? (
                 <div className="space-y-2">
-                  <div className="font-semibold text-violet-400 text-sm tracking-wider uppercase opacity-80 mb-2">
+                  <div className="font-bold text-violet-600 text-xs tracking-wider uppercase opacity-90 mb-2">
                     {item.name}
                   </div>
-                  <div className="pl-4 border-l-2 border-slate-800 space-y-3">
+                  <div className="pl-4 border-l-2 border-slate-100 space-y-3">
                     {item.dropdownItems?.map((subItem) => (
                       <Link
                         key={subItem.name}
                         href={subItem.href}
-                        className="block text-slate-300 hover:text-white"
+                        className="block text-slate-600 hover:text-violet-700 font-medium"
                         onClick={() => setIsMobileMenuOpen(false)}
                       >
                         {subItem.name}
@@ -166,7 +160,7 @@ export function Navigation() {
                 <Link
                   href={item.href}
                   target={item.isExternal ? "_blank" : undefined}
-                  className="block text-lg font-medium text-slate-200 hover:text-violet-400 transition-colors"
+                  className="block text-lg font-semibold text-slate-800 hover:text-violet-700 transition-colors"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   {item.name}
@@ -174,10 +168,10 @@ export function Navigation() {
               )}
             </div>
           ))}
-          <div className="pt-4 border-t border-slate-800">
+          <div className="pt-4 border-t border-slate-100">
             <Link
               href="/book-demo"
-              className="block w-full text-center bg-violet-600 text-white font-bold py-3 rounded-xl hover:bg-violet-500 transition-colors"
+              className="block w-full text-center bg-gradient-to-r from-violet-600 to-indigo-600 text-white font-bold py-3 rounded-xl hover:opacity-90 transition-opacity shadow-md"
               onClick={() => setIsMobileMenuOpen(false)}
             >
               Book a Demo

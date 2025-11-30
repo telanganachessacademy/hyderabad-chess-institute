@@ -106,24 +106,24 @@ export default function GalleryPage() {
     : galleryItems.filter(item => item.category === activeCategory);
 
   return (
-    <main className="min-h-screen bg-slate-950 text-white selection:bg-violet-500/30">
+    <main className="min-h-screen bg-slate-50 text-slate-900 selection:bg-violet-200 selection:text-violet-900">
       <Navigation />
 
       {/* =======================
           1. HERO SECTION
       ======================== */}
       <section className="relative pt-40 pb-16 px-4 sm:px-6 lg:px-8 text-center overflow-hidden">
-        {/* Background Effects */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-violet-900/20 rounded-full blur-[100px] pointer-events-none" />
+        {/* Background Effects (Light Mode) */}
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-violet-200/50 rounded-full blur-[100px] pointer-events-none mix-blend-multiply" />
         
         <div className="relative z-10 max-w-7xl mx-auto">
-          <span className="inline-block py-1 px-3 rounded-full bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 text-sm font-medium tracking-wide mb-6">
-            <ImageIcon className="w-3 h-3 inline mr-2" /> Visual Journey
+          <span className="inline-flex items-center py-1.5 px-4 rounded-full bg-cyan-50 border border-cyan-100 text-cyan-700 text-sm font-semibold tracking-wide mb-6 shadow-sm">
+            <ImageIcon className="w-3.5 h-3.5 inline mr-2 fill-cyan-700" /> Visual Journey
           </span>
-          <h1 className="text-5xl md:text-6xl font-bold mb-6 tracking-tight">
-            Moments in the <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-cyan-400">Universe</span>
+          <h1 className="text-5xl md:text-6xl font-extrabold mb-6 tracking-tight text-slate-900">
+            Moments in the <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 to-cyan-600">Academy</span>
           </h1>
-          <p className="text-xl text-slate-400 max-w-3xl mx-auto leading-relaxed">
+          <p className="text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed font-medium">
             From intense tournament finales to joyful creative workshops. 
             Explore the memories that define our community.
           </p>
@@ -133,16 +133,16 @@ export default function GalleryPage() {
       {/* =======================
           2. FILTER TABS
       ======================== */}
-      <section className="py-8 px-4 sm:px-6 lg:px-8 border-b border-slate-800/50 sticky top-20 z-40 bg-slate-950/80 backdrop-blur-md">
+      <section className="py-8 px-4 sm:px-6 lg:px-8 border-b border-slate-200 sticky top-20 z-40 bg-white/80 backdrop-blur-md shadow-sm">
         <div className="max-w-7xl mx-auto flex flex-wrap justify-center gap-3">
           {categories.map((category) => (
             <button
               key={category}
               onClick={() => setActiveCategory(category)}
-              className={`px-5 py-2 rounded-full text-sm font-medium transition-all duration-300 border ${
+              className={`px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 border ${
                 activeCategory === category
-                  ? "bg-violet-600 border-violet-500 text-white shadow-[0_0_15px_rgba(124,58,237,0.4)]"
-                  : "bg-slate-900 border-slate-800 text-slate-400 hover:text-white hover:border-slate-600"
+                  ? "bg-violet-600 border-violet-600 text-white shadow-lg shadow-violet-200 transform scale-105"
+                  : "bg-white border-slate-200 text-slate-600 hover:text-violet-700 hover:border-violet-200 hover:bg-violet-50"
               }`}
             >
               {category}
@@ -159,7 +159,7 @@ export default function GalleryPage() {
           {filteredItems.map(({ id, image, title, category, description }) => (
             <div
               key={id}
-              className="group relative bg-slate-900 rounded-2xl overflow-hidden border border-slate-800 hover:border-violet-500/30 transition-all duration-300 hover:shadow-2xl hover:shadow-violet-900/10"
+              className="group relative bg-white rounded-[2rem] overflow-hidden border border-slate-200 hover:border-violet-200 transition-all duration-300 hover:shadow-xl hover:shadow-slate-200/50 hover:-translate-y-1"
             >
               {/* Image Container */}
               <div className="aspect-[4/3] overflow-hidden relative">
@@ -171,12 +171,12 @@ export default function GalleryPage() {
                   className="object-cover transition-transform duration-700 group-hover:scale-110"
                 />
                 
-                {/* Overlay Gradient */}
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/20 to-transparent opacity-60 group-hover:opacity-40 transition-opacity duration-300" />
+                {/* Overlay Gradient (Subtle dark gradient for badge readability) */}
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                 
                 {/* Category Badge (Floating) */}
-                <div className="absolute top-4 right-4">
-                    <Badge className="bg-slate-950/80 backdrop-blur-sm border border-slate-700 text-cyan-400 hover:bg-slate-900">
+                <div className="absolute top-4 right-4 z-10">
+                    <Badge className="bg-white/95 backdrop-blur-md border border-white text-violet-700 font-bold hover:bg-white shadow-sm">
                         {category}
                     </Badge>
                 </div>
@@ -184,24 +184,26 @@ export default function GalleryPage() {
 
               {/* Content */}
               <div className="p-6 relative">
-                <h3 className="text-xl font-bold text-white mb-2 group-hover:text-violet-400 transition-colors">
+                <h3 className="text-xl font-bold text-slate-900 mb-2 group-hover:text-violet-700 transition-colors">
                   {title}
                 </h3>
-                <p className="text-slate-400 text-sm leading-relaxed">
+                <p className="text-slate-600 text-sm leading-relaxed font-medium">
                   {description}
                 </p>
                 
                 {/* Decorative Line */}
-                <div className="absolute bottom-0 left-0 h-1 bg-gradient-to-r from-violet-600 to-cyan-600 w-0 group-hover:w-full transition-all duration-500" />
+                <div className="absolute bottom-0 left-0 h-1.5 bg-gradient-to-r from-violet-500 to-cyan-500 w-0 group-hover:w-full transition-all duration-500" />
               </div>
             </div>
           ))}
         </div>
         
         {filteredItems.length === 0 && (
-            <div className="text-center py-20 text-slate-500">
-                <Filter className="w-12 h-12 mx-auto mb-4 opacity-50" />
-                <p>No items found in this category.</p>
+            <div className="text-center py-24 text-slate-400">
+                <div className="bg-slate-100 p-6 rounded-full w-fit mx-auto mb-4">
+                  <Filter className="w-8 h-8 opacity-50 text-slate-500" />
+                </div>
+                <p className="text-lg font-medium text-slate-600">No items found in this category.</p>
             </div>
         )}
       </section>
@@ -209,21 +211,22 @@ export default function GalleryPage() {
       {/* =======================
           4. CTA SECTION
       ======================== */}
-      <section className="py-20 px-6 bg-slate-900 border-t border-slate-800">
+      <section className="py-20 px-6 bg-white border-t border-slate-100">
         <div className="max-w-4xl mx-auto text-center relative">
-          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-64 h-64 bg-cyan-500/10 rounded-full blur-[80px] pointer-events-none" />
+          {/* Background Blob */}
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-64 h-64 bg-cyan-200/40 rounded-full blur-[80px] pointer-events-none mix-blend-multiply" />
           
           <div className="relative z-10">
-            <h2 className="text-4xl font-bold text-white mb-6">
-              Be Part of These <span className="text-violet-400">Moments</span>
+            <h2 className="text-4xl font-extrabold text-slate-900 mb-6">
+              Be Part of These <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 to-cyan-600">Moments</span>
             </h2>
-            <p className="text-xl text-slate-400 mb-10 max-w-2xl mx-auto">
+            <p className="text-xl text-slate-600 mb-10 max-w-2xl mx-auto font-medium">
               Join our community today. Whether you want to appear on the podium or just enjoy a friendly game, there's a place for you here.
             </p>
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button 
-                className="bg-gradient-to-r from-violet-600 to-indigo-600 hover:from-violet-500 hover:to-indigo-500 text-white font-bold py-6 px-8 rounded-xl shadow-lg"
+                className="bg-slate-900 hover:bg-violet-700 text-white font-bold py-6 px-8 rounded-2xl shadow-lg shadow-slate-900/10 transition-all hover:scale-105"
                 asChild
               >
                 <Link href="/courses">
@@ -232,11 +235,11 @@ export default function GalleryPage() {
               </Button>
               <Button 
                 variant="outline" 
-                className="border-slate-700 text-slate-300 hover:text-white hover:bg-slate-800 py-6 px-8 rounded-xl"
+                className="bg-white border-2 border-slate-200 text-slate-700 hover:border-violet-200 hover:bg-violet-50 hover:text-violet-700 py-6 px-8 rounded-2xl font-semibold transition-all"
                 asChild
               >
                 <Link href="/book-demo">
-                    <Sparkles className="w-4 h-4 mr-2 text-yellow-400" />
+                    <Sparkles className="w-4 h-4 mr-2 text-amber-500 fill-amber-500" />
                     Book a Free Demo
                 </Link>
               </Button>
