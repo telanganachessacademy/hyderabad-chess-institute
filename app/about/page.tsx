@@ -67,7 +67,7 @@ export default function AboutPage() {
     {
       year: "2023",
       title: "Global Reach",
-      text: "With the launch of our advanced online platform, Aditya Chess Academy now empowers students across USA, UK, and Australia.",
+      text: "With the launch of our advanced online platform, We now empowers students across USA, UK, and Australia.",
       image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=800&h=600"
     }
   ];
@@ -97,7 +97,7 @@ export default function AboutPage() {
           </h1>
           
           <p className="text-xl text-slate-600 max-w-2xl mx-auto leading-relaxed font-medium">
-            <strong>Aditya Chess Academy</strong> is not just an academy; it’s a launchpad. 
+            <strong>Hyderabad Chess Institute</strong> is not just an academy; it’s a launchpad. 
             We combine ancient strategy with modern pedagogy to unlock your child's true potential.
           </p>
         </div>
@@ -357,7 +357,7 @@ export default function AboutPage() {
             </h2>
             <p className="text-xl text-slate-600 mb-10 max-w-2xl mx-auto font-medium">
               Whether you are looking for serious competition training or a fun creative outlet, 
-              <strong> Aditya Chess Academy</strong> has a spot for you.
+              <strong> Hyderabad Chess Institute</strong> has a spot for you.
             </p>
             
             <div className="flex flex-col sm:flex-row justify-center gap-4">

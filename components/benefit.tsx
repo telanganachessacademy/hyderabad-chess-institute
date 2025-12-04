@@ -43,7 +43,7 @@ export function BenefitsSection() {
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 mb-4 tracking-tight">
-            Why Choose <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 to-indigo-600">Aditya Chess Academy?</span>
+            Why Choose <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 to-indigo-600">Hyderabad Chess Institute?</span>
           </h2>
           <p className="text-slate-600 max-w-2xl mx-auto text-lg font-medium">
             We don't just teach hobbies; we cultivate life skills that shape the future.

@@ -41,7 +41,7 @@ export function CTASection() {
         
         <p className="text-lg md:text-xl text-slate-600 mb-10 max-w-2xl mx-auto leading-relaxed">
           Whether you want to become a Grandmaster or just solve a cube in seconds, 
-          <strong> Aditya Chess Academy</strong> is the place to unlock your potential.
+          <strong> Hyderabad Chess Institute</strong> is the place to unlock your potential.
         </p>
         
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">

@@ -28,7 +28,7 @@ export function Footer() {
                 <Sparkles className="w-5 h-5 text-white" />
               </div>
               <span className="text-xl font-extrabold text-slate-900 tracking-tight">
-                Aditya<span className="text-violet-600">Chess</span>
+                Hyderabad Chess Institute
               </span>
             </Link>
             <p className="text-sm text-slate-600 leading-relaxed max-w-xs font-medium">
@@ -115,13 +115,13 @@ export function Footer() {
               <li className="flex items-center gap-3">
                 <Phone className="w-5 h-5 text-violet-600 shrink-0" />
                 <a href="tel:+917893517552" className="hover:text-violet-700 transition-colors">
-                  +91 7XXXXXXXXX
+                  +91 9864646481
                 </a>
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="w-5 h-5 text-violet-600 shrink-0" />
                 <a href="mailto:rajkumarchessmaster@gmail.com" className="hover:text-violet-700 transition-colors break-all">
-                  adityachessacademy@gmail.com
+                  hyderabadchessinstitute@gmail.com
                 </a>
               </li>
             </ul>
@@ -131,7 +131,7 @@ export function Footer() {
         {/* Bottom Bar */}
         <div className="mt-12 pt-8 border-t border-slate-200 flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-slate-500 font-medium">
           <p>
-            &copy; {currentYear} Aditya Chess Academy. All rights reserved.
+            &copy; {currentYear} Hyderabad Chess Institute. All rights reserved.
           </p>
           <div className="flex items-center gap-1">
              <span>Made with</span>

@@ -5,149 +5,195 @@ import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Image as ImageIcon, Filter, Sparkles, ArrowRight } from "lucide-react";
+import { 
+  Image as ImageIcon, 
+  Filter, 
+  Sparkles, 
+  Trophy, 
+  Users, 
+  BookOpen, 
+  Camera, 
+  Grid3X3, 
+  List, 
+  X, 
+  ChevronLeft, 
+  ChevronRight 
+} from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { motion, AnimatePresence } from "framer-motion";
 
 export default function GalleryPage() {
-  const [activeCategory, setActiveCategory] = useState("All");
+  const [activeCategory, setActiveCategory] = useState("all");
+  const [viewMode, setViewMode] = useState<"grid" | "masonry">("grid");
+  const [selectedImage, setSelectedImage] = useState<any | null>(null);
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
-  const galleryItems = [
+  // Data from Code B
+  const categories = [
+    { id: "all", name: "All Photos", icon: Camera },
+    { id: "tournaments", name: "Tournaments", icon: Trophy },
+    { id: "certificate", name: "Certificates", icon: Users },
+    { id: "events", name: "Events", icon: BookOpen },
+  ];
+
+  const galleryImages = [
     {
       id: 1,
-      image: "https://images.unsplash.com/photo-1529699211952-734e80c4d42b?auto=format&fit=crop&q=80&w=800&h=600",
-      title: "State Championship 2024",
-      category: "Tournament",
-      description: "Our junior students competing at the highest state level.",
+      src: "/gallery-1.jpg", // Ensure these exist in your public folder
+      title: "Organising Tournaments",
+      category: "tournaments",
+      description: "Our students competing in the championship.",
     },
     {
       id: 2,
-      image: "https://images.unsplash.com/photo-1586165368502-1bad197a6461?auto=format&fit=crop&q=80&w=800&h=600",
-      title: "Simultaneous Exhibition",
-      category: "Event",
-      description: "Head Coach Pravin playing 20 students simultaneously.",
+      src: "/gallery-2.jpg",
+      title: "Young Masters",
+      category: "tournaments",
+      description: "Young minds learning the mastery of chess.",
     },
     {
       id: 3,
-      image: "https://images.unsplash.com/photo-1580894908361-967195033215?auto=format&fit=crop&q=80&w=800&h=600",
-      title: "Advanced Strategy Workshop",
-      category: "Class",
-      description: "Students analyzing complex middlegame positions.",
+      src: "/gallery-3.jpg",
+      title: "Inhouse Tournaments",
+      category: "tournaments",
+      description: "Advanced strategy inhouse tournaments.",
     },
     {
       id: 4,
-      image: "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&q=80&w=800&h=600",
-      title: "Awards Ceremony",
-      category: "Achievement",
-      description: "Celebrating the victories of our young grandmasters.",
+      src: "/certificate-1.jpg",
+      title: "Fide Arbiter",
+      category: "certificate",
+      description: "Tejavath Naresh Sir Achievement.",
     },
     {
       id: 5,
-      image: "https://images.unsplash.com/photo-1560174038-da43ac74f01b?auto=format&fit=crop&q=80&w=800&h=600",
-      title: "Creative Arts Session",
-      category: "Class",
-      description: "Where logic meets creativity. Our weekend art workshop.",
+      src: "/certificate-2.jpeg",
+      title: "Certification",
+      category: "certificate",
+      description: "Recognizing excellence in coaching.",
     },
     {
       id: 6,
-      image: "https://images.unsplash.com/photo-1599586120429-4828d5dabb04?auto=format&fit=crop&q=80&w=800&h=600",
-      title: "Chess in the Park",
-      category: "Community",
-      description: "Free chess lessons for the local community on Sunday.",
+      src: "/certificate-3.jpeg",
+      title: "National Arbiter",
+      category: "certificate",
+      description: "Official National Arbiter certification.",
     },
     {
       id: 7,
-      image: "https://images.unsplash.com/photo-1596495578065-6e0763fa1178?auto=format&fit=crop&q=80&w=800&h=600",
-      title: "Speed Cubing Finals",
-      category: "Tournament",
-      description: "Intense focus during the 3x3 speed cubing finals.",
+      src: "/academy.jpeg",
+      title: "Inter-School Championship",
+      category: "events",
+      description: "Schools competing for the championship title.",
     },
     {
       id: 8,
-      image: "https://images.unsplash.com/photo-1544531586-fde5298cdd40?auto=format&fit=crop&q=80&w=800&h=600",
-      title: "Junior Summer Camp",
-      category: "Camp",
-      description: "Summer intensive program for young players.",
-    },
-    {
-      id: 9,
-      image: "https://images.unsplash.com/photo-1606092195730-5d7b9af1ef4d?auto=format&fit=crop&q=80&w=800&h=600",
-      title: "Academy vs University",
-      category: "Match",
-      description: "Friendly competition with the local university team.",
-    },
-    {
-      id: 10,
-      image: "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&q=80&w=800&h=600",
-      title: "Endgame Study Night",
-      category: "Class",
-      description: "Deep dive into complex endgame positions and theory.",
-    },
-    {
-      id: 11,
-      image: "https://images.unsplash.com/photo-1535585209827-a15fcdbc4c2d?auto=format&fit=crop&q=80&w=800&h=600",
-      title: "Trophy Collection",
-      category: "Achievement",
-      description: "The growing collection of awards won by our students.",
-    },
-    {
-      id: 12,
-      image: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&q=80&w=800&h=600",
-      title: "Online Analysis",
-      category: "Class",
-      description: "Live Zoom analysis of World Championship games.",
-    },
+      src: "/certificate.jpg",
+      title: "Arena International Master",
+      category: "certificate",
+      description: "Prestigious International Title.",
+    }
   ];
 
-  const categories = ["All", "Tournament", "Class", "Event", "Community", "Achievement"];
+  const filteredItems = activeCategory === "all" 
+    ? galleryImages 
+    : galleryImages.filter(item => item.category === activeCategory);
 
-  const filteredItems = activeCategory === "All" 
-    ? galleryItems 
-    : galleryItems.filter(item => item.category === activeCategory);
+  // Lightbox Handlers
+  const openLightbox = (image: any) => {
+    setSelectedImage(image);
+    setCurrentImageIndex(filteredItems.findIndex((img) => img.id === image.id));
+  };
+
+  const closeLightbox = () => setSelectedImage(null);
+
+  const nextImage = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    const nextIndex = (currentImageIndex + 1) % filteredItems.length;
+    setCurrentImageIndex(nextIndex);
+    setSelectedImage(filteredItems[nextIndex]);
+  };
+
+  const prevImage = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    const prevIndex = (currentImageIndex - 1 + filteredItems.length) % filteredItems.length;
+    setCurrentImageIndex(prevIndex);
+    setSelectedImage(filteredItems[prevIndex]);
+  };
 
   return (
     <main className="min-h-screen bg-slate-50 text-slate-900 selection:bg-violet-200 selection:text-violet-900">
       <Navigation />
 
       {/* =======================
-          1. HERO SECTION
+          1. HERO SECTION (UI from Code A)
       ======================== */}
       <section className="relative pt-40 pb-16 px-4 sm:px-6 lg:px-8 text-center overflow-hidden">
-        {/* Background Effects (Light Mode) */}
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[600px] bg-violet-200/50 rounded-full blur-[100px] pointer-events-none mix-blend-multiply" />
         
         <div className="relative z-10 max-w-7xl mx-auto">
-          <span className="inline-flex items-center py-1.5 px-4 rounded-full bg-cyan-50 border border-cyan-100 text-cyan-700 text-sm font-semibold tracking-wide mb-6 shadow-sm">
-            <ImageIcon className="w-3.5 h-3.5 inline mr-2 fill-cyan-700" /> Visual Journey
+          <span className="inline-flex items-center py-1.5 px-4 rounded-full bg-cyan-50 border border-cyan-100 text-[#2B6CB0] text-sm font-semibold tracking-wide mb-6 shadow-sm">
+            <ImageIcon className="w-3.5 h-3.5 inline mr-2 fill-[#2B6CB0]" /> Visual Journey
           </span>
           <h1 className="text-5xl md:text-6xl font-extrabold mb-6 tracking-tight text-slate-900">
-            Moments in the <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 to-cyan-600">Academy</span>
+            Moments in the <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2B6CB0] to-cyan-600">Academy</span>
           </h1>
           <p className="text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed font-medium">
-            From intense tournament finales to joyful creative workshops. 
+            From intense tournament finales to joyful learning moments. 
             Explore the memories that define our community.
           </p>
         </div>
       </section>
 
       {/* =======================
-          2. FILTER TABS
+          2. FILTER & CONTROLS
       ======================== */}
       <section className="py-8 px-4 sm:px-6 lg:px-8 border-b border-slate-200 sticky top-20 z-40 bg-white/80 backdrop-blur-md shadow-sm">
-        <div className="max-w-7xl mx-auto flex flex-wrap justify-center gap-3">
-          {categories.map((category) => (
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+          
+          {/* Categories */}
+          <div className="flex flex-wrap justify-center gap-2">
+            {categories.map((category) => {
+              const Icon = category.icon;
+              return (
+                <button
+                  key={category.id}
+                  onClick={() => setActiveCategory(category.id)}
+                  className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 border flex items-center gap-2 ${
+                    activeCategory === category.id
+                      ? "bg-[#2B6CB0] border-[#2B6CB0] text-white shadow-lg shadow-blue-200 transform scale-105"
+                      : "bg-white border-slate-200 text-slate-600 hover:text-[#2B6CB0] hover:border-blue-200 hover:bg-blue-50"
+                  }`}
+                >
+                  <Icon className="w-4 h-4" />
+                  {category.name}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* View Toggle (From Code B) */}
+          <div className="flex items-center gap-1 bg-slate-100 p-1 rounded-lg">
             <button
-              key={category}
-              onClick={() => setActiveCategory(category)}
-              className={`px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 border ${
-                activeCategory === category
-                  ? "bg-violet-600 border-violet-600 text-white shadow-lg shadow-violet-200 transform scale-105"
-                  : "bg-white border-slate-200 text-slate-600 hover:text-violet-700 hover:border-violet-200 hover:bg-violet-50"
+              onClick={() => setViewMode("grid")}
+              className={`p-2 rounded-md transition-all ${
+                viewMode === "grid" ? "bg-white shadow-sm text-[#2B6CB0]" : "text-slate-500 hover:text-slate-700"
               }`}
+              title="Grid View"
             >
-              {category}
+              <Grid3X3 className="w-4 h-4" />
             </button>
-          ))}
+            <button
+              onClick={() => setViewMode("masonry")}
+              className={`p-2 rounded-md transition-all ${
+                viewMode === "masonry" ? "bg-white shadow-sm text-[#2B6CB0]" : "text-slate-500 hover:text-slate-700"
+              }`}
+              title="Masonry View"
+            >
+              <List className="w-4 h-4" />
+            </button>
+          </div>
         </div>
       </section>
 
@@ -155,48 +201,65 @@ export default function GalleryPage() {
           3. GALLERY GRID
       ======================== */}
       <section className="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto min-h-[600px]">
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredItems.map(({ id, image, title, category, description }) => (
-            <div
-              key={id}
-              className="group relative bg-white rounded-[2rem] overflow-hidden border border-slate-200 hover:border-violet-200 transition-all duration-300 hover:shadow-xl hover:shadow-slate-200/50 hover:-translate-y-1"
-            >
-              {/* Image Container */}
-              <div className="aspect-[4/3] overflow-hidden relative">
-                <Image
-                  src={image}
-                  alt={title}
-                  fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  className="object-cover transition-transform duration-700 group-hover:scale-110"
-                />
-                
-                {/* Overlay Gradient (Subtle dark gradient for badge readability) */}
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                
-                {/* Category Badge (Floating) */}
-                <div className="absolute top-4 right-4 z-10">
-                    <Badge className="bg-white/95 backdrop-blur-md border border-white text-violet-700 font-bold hover:bg-white shadow-sm">
-                        {category}
-                    </Badge>
+        <motion.div 
+          layout
+          className={
+            viewMode === "grid" 
+              ? "grid md:grid-cols-2 lg:grid-cols-3 gap-8"
+              : "columns-1 md:columns-2 lg:columns-3 gap-8 space-y-8"
+          }
+        >
+          <AnimatePresence>
+            {filteredItems.map((item) => (
+              <motion.div
+                layout
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.9 }}
+                transition={{ duration: 0.3 }}
+                key={item.id}
+                onClick={() => openLightbox(item)}
+                className="group relative bg-white rounded-[2rem] overflow-hidden border border-slate-200 hover:border-[#2B6CB0]/50 transition-all duration-300 hover:shadow-xl hover:shadow-slate-200/50 hover:-translate-y-1 cursor-pointer break-inside-avoid"
+              >
+                {/* Image Container */}
+                <div className="relative overflow-hidden">
+                  <div className={`${viewMode === 'grid' ? 'aspect-[4/3]' : ''} relative`}>
+                     {/* Using regular img for external URLs or generic approach, 
+                         swapping to Next/Image requires configured domains or local files */}
+                    <img
+                      src={item.src}
+                      alt={item.title}
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                    />
+                  </div>
+                  
+                  {/* Overlay Gradient */}
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-900/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                  
+                  {/* Category Badge */}
+                  <div className="absolute top-4 right-4 z-10">
+                      <Badge className="bg-white/95 backdrop-blur-md border border-white text-[#2B6CB0] font-bold hover:bg-white shadow-sm uppercase text-[10px] tracking-wider">
+                          {categories.find(c => c.id === item.category)?.name}
+                      </Badge>
+                  </div>
                 </div>
-              </div>
 
-              {/* Content */}
-              <div className="p-6 relative">
-                <h3 className="text-xl font-bold text-slate-900 mb-2 group-hover:text-violet-700 transition-colors">
-                  {title}
-                </h3>
-                <p className="text-slate-600 text-sm leading-relaxed font-medium">
-                  {description}
-                </p>
-                
-                {/* Decorative Line */}
-                <div className="absolute bottom-0 left-0 h-1.5 bg-gradient-to-r from-violet-500 to-cyan-500 w-0 group-hover:w-full transition-all duration-500" />
-              </div>
-            </div>
-          ))}
-        </div>
+                {/* Content */}
+                <div className="p-6 relative">
+                  <h3 className="text-xl font-bold text-slate-900 mb-2 group-hover:text-[#2B6CB0] transition-colors">
+                    {item.title}
+                  </h3>
+                  <p className="text-slate-600 text-sm leading-relaxed font-medium">
+                    {item.description}
+                  </p>
+                  
+                  {/* Decorative Line */}
+                  <div className="absolute bottom-0 left-0 h-1.5 bg-gradient-to-r from-[#2B6CB0] to-cyan-500 w-0 group-hover:w-full transition-all duration-500" />
+                </div>
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </motion.div>
         
         {filteredItems.length === 0 && (
             <div className="text-center py-24 text-slate-400">
@@ -209,16 +272,71 @@ export default function GalleryPage() {
       </section>
 
       {/* =======================
-          4. CTA SECTION
+          4. LIGHTBOX (Modal)
+      ======================== */}
+      <AnimatePresence>
+        {selectedImage && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[60] flex items-center justify-center bg-black/95 backdrop-blur-sm p-4"
+            onClick={closeLightbox}
+          >
+            <div className="relative w-full max-w-5xl" onClick={(e) => e.stopPropagation()}>
+              
+              {/* Image Container */}
+              <div className="relative bg-white rounded-2xl overflow-hidden shadow-2xl">
+                <img
+                  src={selectedImage.src}
+                  alt={selectedImage.title}
+                  className="w-full max-h-[80vh] object-contain bg-slate-100"
+                />
+                
+                {/* Caption Bar */}
+                <div className="absolute bottom-0 left-0 right-0 bg-white/90 backdrop-blur-md p-6 border-t border-slate-100">
+                  <h3 className="text-xl font-bold text-slate-900">{selectedImage.title}</h3>
+                  <p className="text-slate-600">{selectedImage.description}</p>
+                </div>
+              </div>
+
+              {/* Close Button */}
+              <button 
+                onClick={closeLightbox} 
+                className="absolute -top-12 right-0 p-2 bg-white/10 hover:bg-white/20 text-white rounded-full transition-colors"
+              >
+                <X className="w-8 h-8" />
+              </button>
+
+              {/* Navigation Buttons */}
+              <button 
+                onClick={prevImage} 
+                className="absolute left-0 top-1/2 -translate-y-1/2 -ml-4 md:-ml-12 p-3 bg-white text-slate-900 rounded-full shadow-lg hover:scale-110 transition-transform"
+              >
+                <ChevronLeft className="w-6 h-6" />
+              </button>
+
+              <button 
+                onClick={nextImage} 
+                className="absolute right-0 top-1/2 -translate-y-1/2 -mr-4 md:-mr-12 p-3 bg-white text-slate-900 rounded-full shadow-lg hover:scale-110 transition-transform"
+              >
+                <ChevronRight className="w-6 h-6" />
+              </button>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* =======================
+          5. CTA SECTION
       ======================== */}
       <section className="py-20 px-6 bg-white border-t border-slate-100">
         <div className="max-w-4xl mx-auto text-center relative">
-          {/* Background Blob */}
           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-64 h-64 bg-cyan-200/40 rounded-full blur-[80px] pointer-events-none mix-blend-multiply" />
           
           <div className="relative z-10">
             <h2 className="text-4xl font-extrabold text-slate-900 mb-6">
-              Be Part of These <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 to-cyan-600">Moments</span>
+              Be Part of These <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2B6CB0] to-cyan-600">Moments</span>
             </h2>
             <p className="text-xl text-slate-600 mb-10 max-w-2xl mx-auto font-medium">
               Join our community today. Whether you want to appear on the podium or just enjoy a friendly game, there's a place for you here.
@@ -226,7 +344,7 @@ export default function GalleryPage() {
             
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button 
-                className="bg-slate-900 hover:bg-violet-700 text-white font-bold py-6 px-8 rounded-2xl shadow-lg shadow-slate-900/10 transition-all hover:scale-105"
+                className="bg-slate-900 hover:bg-[#2B6CB0] text-white font-bold py-6 px-8 rounded-2xl shadow-lg shadow-slate-900/10 transition-all hover:scale-105"
                 asChild
               >
                 <Link href="/courses">
@@ -235,7 +353,7 @@ export default function GalleryPage() {
               </Button>
               <Button 
                 variant="outline" 
-                className="bg-white border-2 border-slate-200 text-slate-700 hover:border-violet-200 hover:bg-violet-50 hover:text-violet-700 py-6 px-8 rounded-2xl font-semibold transition-all"
+                className="bg-white border-2 border-slate-200 text-slate-700 hover:border-[#2B6CB0] hover:bg-blue-50 hover:text-[#2B6CB0] py-6 px-8 rounded-2xl font-semibold transition-all"
                 asChild
               >
                 <Link href="/book-demo">

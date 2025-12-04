@@ -7,7 +7,7 @@ import { Suspense } from "react"
 import "./globals.css"
 
 export const metadata: Metadata = {
-  title: "Aditya Chess Academy - Expert Chess Training Academy",
+  title: "Hyderabad Chess Institute - Expert Chess Training Academy",
   description:
     "Master the Game of Kings with expert chess training for all levels. Unlock your potential with strategic lessons and resources.",
   generator: "v0.app",
