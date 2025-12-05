@@ -30,6 +30,11 @@ export function Navigation() {
   const navItems: NavItem[] = [
     { name: "Home", href: "/" },
     { 
+      name: "Online Coaching", 
+      href: "https://coaching.telanganachessacademy.com/",
+      isExternal: true 
+    },
+    { 
       name: "Events", 
       href: "https://telanganachessacademy.com/tournaments/",
       isExternal: true 
@@ -138,13 +143,7 @@ export function Navigation() {
               ))}
 
               {/* CTA Button */}
-              <Link
-                href="https://coaching.telanganachessacademy.com/"
-                target="_blank"
-                className="ml-4 bg-[#2D3748] hover:bg-[#2B6CB0] text-white text-sm font-semibold px-6 py-2.5 rounded-full shadow-lg shadow-slate-900/10 transition-all hover:scale-105"
-              >
-                Online Coaching
-              </Link>
+              
             </nav>
 
             {/* Mobile Menu Toggle */}
