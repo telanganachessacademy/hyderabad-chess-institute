@@ -90,7 +90,7 @@ export function HeroSection() {
           </div>
 
           <h1 className="text-4xl sm:text-5xl lg:text-4xl font-extrabold tracking-tight leading-[1.15] text-slate-900">
-            Rise to the Top with <br />
+           
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2B6CB0] via-[#805AD5] to-[#F56565] drop-shadow-sm">
               Hyderabad Chess Institute
             </span>
