@@ -73,14 +73,14 @@ export function Navigation() {
             
             {/* Logo Section */}
             <Link href="/" className="flex items-center gap-3 group">
-              {/* <div className="relative w-10 h-10 md:w-12 md:h-12 flex-shrink-0">
+              <div className="relative w-10 h-10 md:w-12 md:h-12 flex-shrink-0">
                  <Image
-                    src="/logo.ico"
+                    src="/logo1.jpg"
                     alt="Bharat Chess Academy Logo"
                     fill
                     className="object-contain"
                   />
-              </div> */}
+              </div>
               <span className="text-lg md:text-xl font-bold tracking-tight bg-gradient-to-r from-[#2B6CB0] via-[#4299E1] to-[#F56565] bg-clip-text text-transparent group-hover:opacity-80 transition-opacity whitespace-nowrap">
                 Hyderabad Chess Institute
               </span>
