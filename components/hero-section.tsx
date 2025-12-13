@@ -109,7 +109,7 @@ export function HeroSection() {
             <Link href="https://telanganachessacademy.com/tournaments/" target="_blank">
               <Button className="w-full sm:w-auto bg-[#38A169] hover:bg-[#2F855A] text-white px-8 py-6 text-lg rounded-xl shadow-lg shadow-green-500/20 transition-all hover:scale-105">
                 <Trophy className="w-5 h-5 mr-2" />
-                Events
+                EVENTS & TOURNAMENTS
               </Button>
             </Link>
           </div>
