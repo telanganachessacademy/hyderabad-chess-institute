@@ -59,7 +59,7 @@ export function HeroSection() {
 
   const meetingLinks = [
     { name: "G-Meet", icon: Video, bg: "from-blue-500 to-indigo-600", href: "https://meet.google.com/vjj-cfpx-dav?pli=1" },
-    { name: "Start Call", icon: Play, bg: "from-cyan-400 to-blue-500", href: "https://meet.jit.si/TelanganaChessAcademy" },
+    { name: "START CALL", icon: Play, bg: "from-cyan-400 to-blue-500", href: "https://meet.jit.si/TelanganaChessAcademy" },
     { name: "Call Naresh", icon: Play, bg: "from-purple-500 to-fuchsia-600", href: "https://meet.google.com/wuk-nfie-mgx" },
     { name: "TCS Meeting", icon: Sparkles, bg: "from-emerald-500 to-teal-600", href: "https://meet.google.com/atu-ziid-ojg" },
     { name: "BCA Meeting", icon: BellRing, bg: "from-rose-500 to-pink-600", href: "https://meet.google.com/uux-vyxa-pgq" },
