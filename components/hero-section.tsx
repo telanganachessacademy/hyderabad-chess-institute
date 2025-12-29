@@ -90,7 +90,7 @@ export function HeroSection() {
           </div>
 
           {/* Headline */}
-          <h1 className="text-xl sm:text-xl lg:text-3xl font-black tracking-tight leading-none text-slate-900">
+          <h1 className="text-xl sm:text-xl lg:text-xl font-black tracking-tight leading-none text-slate-900">
             HYDERABAD CHESS {" "}
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 animate-gradient">
               INSTITUTE
