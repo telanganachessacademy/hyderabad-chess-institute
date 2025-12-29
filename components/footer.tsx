@@ -68,7 +68,7 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="https://svc-ui-7.netlify.app/login" target="_blank" className="hover:text-violet-700 transition-colors">
+                <Link href="https://coaching.telanganachessacademy.com/" target="_blank" className="hover:text-violet-700 transition-colors">
                   Student Login
                 </Link>
               </li>
@@ -120,7 +120,7 @@ export function Footer() {
               </li>
               <li className="flex items-center gap-3">
                 <Mail className="w-5 h-5 text-violet-600 shrink-0" />
-                <a href="mailto:rajkumarchessmaster@gmail.com" className="hover:text-violet-700 transition-colors break-all">
+                <a href="mailto:hyderabadchessinstitute@gmail.com" className="hover:text-violet-700 transition-colors break-all">
                   hyderabadchessinstitute@gmail.com
                 </a>
               </li>
