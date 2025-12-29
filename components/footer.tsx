@@ -68,7 +68,7 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="https://coaching.telanganachessacademy.com/" target="_blank" className="hover:text-violet-700 transition-colors">
+                <Link href="https://svc-ui-7.netlify.app/login" target="_blank" className="hover:text-violet-700 transition-colors">
                   Student Login
                 </Link>
               </li>
