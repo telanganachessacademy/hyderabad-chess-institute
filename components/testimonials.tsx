@@ -84,7 +84,7 @@ export function Testimonials() {
         
         {/* Header Section */}
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 mb-4 tracking-tight">
+          <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 mb-4 tracking-tight">
             Voices from our <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2B6CB0] to-purple-600">Community</span>
           </h2>
           <p className="text-slate-600 text-lg max-w-2xl mx-auto">

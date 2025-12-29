@@ -35,7 +35,7 @@ export function FAQSection() {
             <HelpCircle className="w-3 h-3" />
             Common Queries
           </div>
-          <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 tracking-tight">
+          <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
             Frequently Asked Questions
           </h2>
         </div>

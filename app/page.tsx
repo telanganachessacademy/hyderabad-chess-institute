@@ -82,7 +82,7 @@ export function LearningPath() {
           <span className="text-violet-600 font-bold tracking-wider text-sm uppercase bg-violet-50 px-3 py-1 rounded-full border border-violet-100">
             Curriculum
           </span>
-          <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 mt-4 tracking-tight">
+          <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 mt-4 tracking-tight">
             Your Path to <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 to-indigo-600">Victory</span>
           </h2>
         </div>

@@ -57,7 +57,7 @@ export function FeaturedCourses() {
             <span className="text-[#2B6CB0] font-bold tracking-wider text-sm uppercase">
               Our Programs
             </span>
-            <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 mt-2">
+            <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 mt-2">
               Master the <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2B6CB0] to-purple-600">Game</span>
             </h2>
             <p className="mt-4 text-slate-600 max-w-2xl text-lg">

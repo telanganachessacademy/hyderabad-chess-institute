@@ -93,7 +93,7 @@ export default function CoachesPage() {
             <Sparkles className="w-3.5 h-3.5 mr-2 text-violet-600 fill-violet-600" />
             Meet The Masters
           </Badge>
-          <h1 className="text-4xl md:text-6xl font-extrabold mb-6 tracking-tight text-slate-900">
+          <h1 className="text-4xl md:text-4xl font-extrabold mb-6 tracking-tight text-slate-900">
             Guided by <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-600 to-blue-600">Experts</span>
           </h1>
           <p className="text-xl text-slate-600 leading-relaxed font-medium">

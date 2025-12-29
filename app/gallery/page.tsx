@@ -136,7 +136,7 @@ export default function GalleryPage() {
           <span className="inline-flex items-center py-1.5 px-4 rounded-full bg-cyan-50 border border-cyan-100 text-[#2B6CB0] text-sm font-semibold tracking-wide mb-6 shadow-sm">
             <ImageIcon className="w-3.5 h-3.5 inline mr-2 fill-[#2B6CB0]" /> Visual Journey
           </span>
-          <h1 className="text-5xl md:text-6xl font-extrabold mb-6 tracking-tight text-slate-900">
+          <h1 className="text-5xl md:text-4xl font-extrabold mb-6 tracking-tight text-slate-900">
             Moments in the <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2B6CB0] to-cyan-600">Academy</span>
           </h1>
           <p className="text-xl text-slate-600 max-w-3xl mx-auto leading-relaxed font-medium">

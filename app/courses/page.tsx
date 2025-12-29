@@ -269,7 +269,7 @@ export default function CoursesPage() {
           <span className="inline-flex items-center py-1.5 px-4 rounded-full bg-cyan-50 border border-cyan-100 text-[#2B6CB0] text-sm font-semibold tracking-wide mb-6 shadow-sm">
             <BookOpen className="w-3.5 h-3.5 inline mr-2 fill-[#2B6CB0]" /> Structured Curriculum
           </span>
-          <h1 className="text-4xl md:text-6xl font-extrabold mb-6 tracking-tight text-slate-900">
+          <h1 className="text-4xl md:text-4xl font-extrabold mb-6 tracking-tight text-slate-900">
             Chess Courses for <br className="hidden md:block" />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#2B6CB0] to-purple-600">Every Level</span>
           </h1>
@@ -437,7 +437,7 @@ export default function CoursesPage() {
       ======================== */}
       <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-[#2B6CB0] to-indigo-700 text-white rounded-t-[3rem] mt-8">
         <div className="max-w-7xl mx-auto text-center">
-          <h2 className="text-3xl md:text-5xl font-extrabold mb-16">
+          <h2 className="text-3xl md:text-4xl font-extrabold mb-16">
             Why Our Courses Stand Out
           </h2>
           
