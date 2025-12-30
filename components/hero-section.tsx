@@ -85,7 +85,7 @@ export function HeroSection() {
           <div className="flex justify-center lg:justify-start">
             <span className="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-white border-2 border-emerald-100 text-emerald-600 text-sm font-bold tracking-wide shadow-md animate-bounce-slow">
               <Crown className="w-4 h-4 fill-emerald-600" />
-              Certified FIDE Academy
+              Whatsapp +91 98 64 64 64 81
             </span>
           </div>
 
