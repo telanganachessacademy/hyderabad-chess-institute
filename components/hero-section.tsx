@@ -103,7 +103,7 @@ export function HeroSection() {
               asChild
               size="lg"
               variant="outline"
-              className="border-2 border-emerald-600 text-emerald-600 hover:bg-emerald-600 hover:text-white font-bold h-16 px-8 rounded-2xl shadow-xl transition-all duration-300 text-lg group bg-white/50"
+              className="border-2 border-emerald-600 text-emerald-600 hover:bg-emerald-600 hover:text-white font-bold h-16 px-8 rounded-2xl shadow-xl transition-all duration-300 text-sm group bg-white/50"
             >
               <Link href="https://telanganachessacademy.com/tournaments/" target="_blank">
                 <Trophy className="w-6 h-6 mr-2" />
