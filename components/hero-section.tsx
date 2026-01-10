@@ -105,7 +105,7 @@ export function HeroSection() {
               variant="outline"
               className="border-2 border-emerald-600 text-emerald-600 hover:bg-emerald-600 hover:text-white font-bold h-16 px-8 rounded-2xl shadow-xl transition-all duration-300 text-sm group bg-white/50"
             >
-              <Link href="https://telanganachessacademy.com/tournaments/" target="_blank">
+              <Link href="https://www.telanganachessacademy.com/events" target="_blank">
                 <Trophy className="w-6 h-6 mr-2" />
                 EVENTS & TOURNAMENTS
                 <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
