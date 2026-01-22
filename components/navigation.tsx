@@ -30,12 +30,12 @@ export function Navigation() {
   const navItems: NavItem[] = [
     { name: "Home", href: "/" },
     { 
-      name: "Online Coaching", 
+      name: "ONLINE COACHING", 
       href: "https://coaching.telanganachessacademy.com/",
       isExternal: true 
     },
     { 
-      name: "Events", 
+      name: "EVENTS", 
       href: "https://www.telanganachessacademy.com/events",
       isExternal: true 
     },
