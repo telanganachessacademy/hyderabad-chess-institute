@@ -58,9 +58,9 @@ export function HeroSection() {
   }, [images.length]);
 
   const meetingLinks = [
-    { name: "G-Meet", icon: Video, bg: "from-blue-500 to-indigo-600", href: " https://meet.google.com/nhx-mfzc-fsi" },
+    { name: "TCA MEETING", icon: Video, bg: "from-blue-500 to-indigo-600", href: "https://meet.google.com/isn-hyzm-bdk" },
     { name: "START CALL", icon: Play, bg: "from-cyan-400 to-blue-500", href: "https://meet.jit.si/TelanganaChessAcademy" },
-    { name: "TCA MEETING", icon: Play, bg: "from-purple-500 to-fuchsia-600", href: "https://meet.google.com/isn-hyzm-bdk" },
+    { name: "G-MEET", icon: Play, bg: "from-purple-500 to-fuchsia-600", href: "https://meet.google.com/nhx-mfzc-fsi" },
     { name: "BCA MEETING", icon: Sparkles, bg: "from-emerald-500 to-teal-600", href: "https://meet.google.com/mwk-zhcq-fts" },
     { name: "HCI MEETING", icon: BellRing, bg: "from-rose-500 to-pink-600", href: "https://meet.google.com/azx-brjh-ccv" },
     { name: "NARESH NAIK", icon: BellRing, bg: "from-orange-500 to-red-600", href: "https://meet.google.com/aoq-xcnz-mwx" },
