@@ -63,7 +63,7 @@ export function HeroSection() {
     { name: "G-MEET", icon: Play, bg: "from-purple-500 to-fuchsia-600", href: "https://meet.google.com/nhx-mfzc-fsi" },
     { name: "BCA MEETING", icon: Sparkles, bg: "from-emerald-500 to-teal-600", href: "https://meet.google.com/mwk-zhcq-fts" },
     { name: "HCI MEETING", icon: BellRing, bg: "from-rose-500 to-pink-600", href: "https://meet.google.com/azx-brjh-ccv" },
-    { name: "NARESH NAIK", icon: BellRing, bg: "from-orange-500 to-red-600", href: "https://meet.google.com/aoq-xcnz-mwx" },
+    { name: "COACH NARESH", icon: BellRing, bg: "from-orange-500 to-red-600", href: "https://meet.google.com/aoq-xcnz-mwx" },
   ];
 
   return (
