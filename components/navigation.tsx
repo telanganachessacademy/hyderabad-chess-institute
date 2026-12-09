@@ -31,7 +31,7 @@ export function Navigation() {
     { name: "Home", href: "/" },
     { 
       name: "ONLINE COACHING", 
-      href: "https://coaching.telanganachessacademy.com/",
+      href: "https://tcsonline.telanganachessschool.com",
       isExternal: true 
     },
     { 
